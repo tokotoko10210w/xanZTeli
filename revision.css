@@ -1,0 +1,168 @@
+/* Revision: exactly seven planets, each representing one main character. */
+.solar-system{width:min(74vw,1080px);height:min(84vh,820px);left:66%;top:50%}
+.orbit{border-color:rgba(170,192,236,.15)}
+.orbit-1{width:26%;height:24%;border-color:rgba(255,216,143,.23)}
+.orbit-2{width:38%;height:34%;border-color:rgba(128,211,226,.17)}
+.orbit-3{width:50%;height:44%;border-color:rgba(163,173,230,.17)}
+.orbit-4{width:62%;height:54%;border-color:rgba(203,178,224,.16)}
+.orbit-5{width:74%;height:64%;border-color:rgba(225,179,109,.18)}
+.orbit-6{width:86%;height:74%;border-color:rgba(142,200,181,.16)}
+.orbit-7{width:98%;height:84%;border-style:dashed;border-color:rgba(185,193,226,.13)}
+.planet{width:var(--planet-size,44px);height:var(--planet-size,44px);overflow:visible}
+.planet-number{font-size:10px;letter-spacing:-.02em}
+.planet:before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:.65}
+/* რეალური მზის სისტემის ვიზუალური რიგი: მერკური → ურანი */
+.planet-mercury{background:radial-gradient(circle at 30% 25%,#eee9df 0%,#a9a8a2 28%,#666a70 67%,#272d3d 100%)}
+.planet-mercury:before{background:radial-gradient(circle at 58% 62%,#41464d 0 8%,transparent 9%),radial-gradient(circle at 27% 58%,#d0cbc1 0 5%,transparent 6%),radial-gradient(circle at 70% 28%,#4b5058 0 6%,transparent 7%)}
+.planet-venus{background:radial-gradient(circle at 30% 23%,#fff0c8 0%,#e8c78b 34%,#b77c4e 72%,#382638 100%)}
+.planet-venus:before{background:linear-gradient(145deg,transparent 18%,#fff0c777 20% 25%,transparent 27% 42%,#9f674b88 44% 49%,transparent 51% 68%,#f6dfaa88 70% 75%,transparent 77%)}
+.planet-earth{background:radial-gradient(circle at 30% 25%,#e7fbff 0%,#4da9d4 32%,#20598d 72%,#111c3c 100%)}
+.planet-earth:before{background:radial-gradient(ellipse at 63% 35%,#9bc77b 0 13%,transparent 15%),radial-gradient(ellipse at 37% 68%,#75a66f 0 11%,transparent 13%),radial-gradient(ellipse at 72% 72%,#b5cc83 0 7%,transparent 9%)}
+.planet-mars{background:radial-gradient(circle at 30% 25%,#ffd0a0 0%,#d4774e 32%,#914536 70%,#2a1e30 100%)}
+.planet-mars:before{background:radial-gradient(circle at 58% 62%,#69372f 0 8%,transparent 9%),radial-gradient(circle at 27% 58%,#efb18a 0 5%,transparent 6%),radial-gradient(circle at 70% 28%,#67372f 0 6%,transparent 7%)}
+.planet-jupiter{background:repeating-linear-gradient(0deg,#b77f54 0 5px,#e5c29a 5px 9px,#9a6045 9px 13px,#e9d2ae 13px 17px);box-shadow:0 0 20px #d8b28a88,inset -8px -8px 12px #342234aa}
+.planet-jupiter:before{background:radial-gradient(ellipse at 65% 61%,#a85845 0 10%,transparent 12%);border-radius:50%}
+.planet-saturn{background:radial-gradient(circle at 30% 25%,#fff0c6 0%,#d8bf8b 36%,#9d805e 72%,#34283b 100%)}
+.planet-saturn:before{inset:-7px;border:3px solid #d9c79a;transform:rotate(-22deg) scaleX(1.55);opacity:.9;background:transparent}
+.planet-uranus{background:radial-gradient(circle at 30% 23%,#efffff 0%,#b6e3e7 32%,#69a8b8 70%,#263e63 100%)}
+.planet-uranus:before{background:linear-gradient(145deg,transparent 31%,#e7ffff66 33% 39%,transparent 41% 59%,#5b9fae66 61% 66%,transparent 68%)}
+.planet-name-tag{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;padding:3px 5px;border-radius:3px;background:rgba(7,12,28,.72);border:1px solid rgba(194,207,238,.12);font-size:7px;line-height:1.2;color:#cbd4e9;letter-spacing:.02em;pointer-events:none;text-shadow:0 1px 3px #000}
+.planet-tooltip{top:auto;bottom:calc(100% + 8px);font-size:10px}
+
+
+.side-character-panel{position:absolute;z-index:5;left:clamp(20px,4vw,68px);bottom:50px;width:clamp(255px,21vw,330px);max-height:min(31vh,300px);padding:14px 14px 12px;border:1px solid rgba(174,191,233,.18);border-radius:5px;background:linear-gradient(145deg,rgba(17,28,55,.9),rgba(9,16,35,.8));backdrop-filter:blur(12px);box-shadow:0 18px 48px #0005;display:flex;flex-direction:column}
+.side-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(194,205,234,.13)}
+.side-panel-heading>div{display:flex;flex-direction:column;gap:4px}.side-kicker{color:#8d9cbe;font-size:7px;letter-spacing:.2em}.side-panel-heading b{font-size:11px;color:#eef0fa}.side-count{font-size:10px;font-weight:800;color:#e8bd6b;border:1px solid #e8bd6b55;padding:4px 7px;border-radius:3px}
+.side-panel-note{font-size:8px;line-height:1.55;color:#9eaac6;margin:8px 0}
+.side-character-list{display:grid;grid-template-columns:1fr 1fr;gap:5px;overflow:auto;min-height:0;padding-right:3px;scrollbar-width:thin;scrollbar-color:#69789a transparent}
+.side-character{display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto auto;column-gap:6px;align-items:center;min-height:35px;padding:5px 6px;background:rgba(120,144,189,.08);border:1px solid rgba(168,187,229,.12);border-radius:3px;color:#e7eaf6;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.side-character:hover,.side-character:focus-visible{background:rgba(193,158,104,.14);border-color:#dfbd7a88;transform:translateY(-1px);outline:none}
+.side-index{grid-row:1/3;font-size:7px;color:#e4bd75;letter-spacing:.04em}.side-name{font-size:8px;line-height:1.4;white-space:normal}.side-chapter{font-size:6px;color:#8795b3;line-height:1.4}
+.legend-card{left:auto;right:clamp(20px,4vw,68px);bottom:45px;width:210px}
+.legend-card p{font-size:8px}
+.bottom-note{bottom:16px;left:50%;font-size:8px}
+.profile-progress{gap:8px}.profile-progress span:first-child{min-width:90px;text-align:right}.nav-dots{max-width:230px;overflow:hidden;flex-wrap:nowrap}.nav-dots button{flex:none}
+
+@media(max-width:1150px){
+  .solar-system{left:65%;width:76vw;height:81vh}
+  .intro-copy{max-width:330px}
+  .side-character-panel{width:245px;max-height:28vh}
+  .legend-card{right:18px;width:185px}
+}
+@media(max-width:760px){
+  .solar-system{left:50%;top:58%;width:110vw;height:69vh}
+  .orbit-1{width:29%;height:23%}.orbit-2{width:42%;height:32%}.orbit-3{width:55%;height:41%}.orbit-4{width:68%;height:50%}.orbit-5{width:81%;height:59%}.orbit-6{width:94%;height:68%}.orbit-7{width:107%;height:77%}
+  .planet{width:30px;height:30px}.planet-number{font-size:8px}.planet-name-tag{font-size:6px;padding:2px 4px}
+  .side-character-panel{left:12px;right:12px;bottom:34px;width:auto;max-height:18vh;padding:8px 9px}
+  .side-panel-heading{padding-bottom:5px}.side-kicker{font-size:6px}.side-panel-heading b{font-size:8px}.side-count{font-size:8px;padding:2px 5px}
+  .side-panel-note{font-size:6px;margin:4px 0}
+  .side-character-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+  .side-character{min-height:28px;padding:3px 4px;grid-template-columns:21px minmax(0,1fr);column-gap:4px}
+  .side-index{font-size:6px}.side-name{font-size:6px}.side-chapter{font-size:5px}
+  .legend-card{display:none}.bottom-note{bottom:8px;font-size:6px}
+  .profile-progress span:first-child{min-width:62px;font-size:7px}.profile-progress span:last-child{display:none}
+}
+@media(max-width:390px){
+  .solar-system{top:59%;height:65vh}
+  .side-character-panel{max-height:17vh}
+  .side-character-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ხანძთელის გალაქტიკა — გვერდითი პანელი დამოუკიდებლად გადაადგილდება და იკეცება. */
+.intro-copy h1{max-width:420px}
+.solar-system{width:min(66vw,980px);height:min(80vh,790px);left:68%;top:51%}
+.side-character-panel{
+  position:absolute;z-index:7;left:clamp(18px,3.4vw,52px);right:auto;top:auto;bottom:54px;
+  width:clamp(230px,18vw,285px);max-height:min(34vh,330px);min-height:0;
+  padding:12px 12px 10px;border:1px solid rgba(174,191,233,.22);border-radius:7px;
+  background:linear-gradient(145deg,rgba(17,28,55,.94),rgba(9,16,35,.92));
+  box-shadow:0 18px 48px #0006;display:flex;flex-direction:column;overflow:hidden;
+  transition:box-shadow .2s,border-color .2s;
+}
+.side-character-panel.is-dragging{box-shadow:0 24px 70px #0009;border-color:rgba(232,189,107,.65);transition:none}
+.side-panel-heading{display:flex;align-items:center;gap:8px;min-height:34px;cursor:grab;user-select:none;touch-action:none}
+.side-panel-heading:active{cursor:grabbing}
+.side-drag-grip{flex:none;color:#e6c17a;font-size:18px;line-height:1;opacity:.8;cursor:grab}
+.side-heading-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.side-panel-controls{display:flex;align-items:center;gap:6px;flex:none}
+.side-panel-toggle{width:24px;height:24px;display:grid;place-items:center;border:1px solid rgba(214,194,145,.35);border-radius:4px;background:rgba(226,188,113,.1);color:#f3d38f;font-size:17px;line-height:1;cursor:pointer}
+.side-panel-toggle:hover{background:rgba(226,188,113,.22)}
+.side-character-panel.is-collapsed{width:clamp(230px,18vw,285px);max-height:none;padding-bottom:8px}
+.side-character-panel.is-collapsed .side-panel-note,.side-character-panel.is-collapsed .side-character-list{display:none}
+.side-character-panel.is-collapsed .side-panel-toggle{font-size:15px}
+.legend-card{left:clamp(18px,3.4vw,52px);right:auto;bottom:calc(54px + min(34vh,330px) + 12px);width:clamp(230px,18vw,285px);padding:10px 12px}
+.legend-card p{font-size:7px;line-height:1.65;margin:6px 0 7px}
+.legend-key{gap:9px;font-size:7px}
+.bottom-note{left:68%;max-width:30vw;white-space:normal;text-align:center;line-height:1.5}
+.topbar .brand-copy strong{font-size:12px;letter-spacing:.06em}
+
+@media(max-width:1150px) and (min-width:761px){
+  .solar-system{left:68%;width:67vw;height:76vh}
+  .side-character-panel{width:clamp(220px,22vw,270px);max-height:32vh}
+  .side-character-panel.is-collapsed{width:clamp(220px,22vw,270px)}
+  .legend-card{width:clamp(220px,22vw,270px);bottom:calc(54px + min(32vh,300px) + 10px)}
+  .bottom-note{left:68%}
+}
+@media(max-width:760px){
+  .solar-system{left:50%;top:59%;width:108vw;height:67vh}
+  .side-character-panel{left:12px;right:auto;top:auto;bottom:35px;width:min(78vw,310px);max-height:19vh;padding:7px 8px}
+  .side-character-panel.is-collapsed{width:min(78vw,310px)}
+  .side-panel-heading{min-height:27px;gap:5px}
+  .side-drag-grip{font-size:14px}
+  .side-panel-heading b{font-size:8px}
+  .side-panel-toggle{width:20px;height:20px;font-size:14px}
+  .side-panel-note{font-size:6px;margin:3px 0}
+  .side-character-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+  .side-character{min-height:25px;padding:2px 3px;grid-template-columns:19px minmax(0,1fr);column-gap:3px}
+  .side-name{font-size:6px}.side-chapter{font-size:5px}
+  .legend-card{display:none}
+  .bottom-note{left:50%;max-width:90vw;bottom:7px}
+  .topbar .brand-copy strong{font-size:9px;letter-spacing:0}
+  .topbar .brand-copy small{font-size:6px}
+}
+
+
+/* მთავარი პერსონაჟის პროფილიდან შესაბამის თავზე პირდაპირი გადასვლა. */
+.chapter-fact-card{align-items:flex-start}
+.chapter-links{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;margin-top:3px}
+.chapter-links .chapter-link{width:max-content;max-width:100%;white-space:normal}
+.chapter-link{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;max-width:100%;margin-top:2px;padding:7px 10px;border:1px solid rgba(226,188,113,.38);border-radius:4px;background:rgba(226,188,113,.09);color:#f1d69b;font-size:9px;font-weight:700;line-height:1.5;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.chapter-link[hidden]{display:none}
+.chapter-link:hover,.chapter-link:focus-visible{background:rgba(226,188,113,.19);border-color:rgba(226,188,113,.75);transform:translateY(-1px);outline:none}
+.chapter-link-arrow{font-size:13px;color:#fff0c5}
+@media(max-width:760px){.chapter-link{font-size:7px;padding:5px 7px;gap:5px}.chapter-link-arrow{font-size:11px}}
+
+
+/* გალაქტიკის წესების ბარათი დამოუკიდებლად გადაადგილდება, რათა აღარ ფარავდეს ორბიტებს. */
+.legend-card{z-index:8;touch-action:pan-y;transition:box-shadow .2s,border-color .2s}
+.legend-card.is-dragging{box-shadow:0 24px 70px #0009;border-color:rgba(232,189,107,.72);transition:none}
+.legend-top{min-height:24px;cursor:grab;user-select:none;touch-action:none}
+.legend-top:active{cursor:grabbing}
+.legend-top:focus-visible{outline:1px solid rgba(232,189,107,.72);outline-offset:4px}
+.legend-drag-grip{color:#e6c17a;font-size:15px;line-height:1;opacity:.8;cursor:grab;margin-right:1px}
+@media(max-width:760px){.legend-card{display:none}}
+
+
+/* მნიშვნელოვანი პერსონაჟები — პლანეტების თანამგზავრები */
+.side-character-panel{display:none!important}
+.planet-system{position:absolute;width:142px;height:132px;transform:translate(-50%,-50%);z-index:5;pointer-events:none}
+.planet-system .planet{left:50%;top:50%;pointer-events:auto;z-index:4}
+.planet-system .planet:hover,.planet-system .planet:focus-visible{z-index:9}
+.moon-orbit{position:absolute;left:50%;top:50%;width:var(--moon-orbit-w,88px);height:var(--moon-orbit-h,66px);transform:translate(-50%,-50%) rotate(-18deg);border:1px dashed rgba(215,224,247,.38);border-radius:50%;box-shadow:0 0 12px rgba(118,154,208,.08);pointer-events:none;animation:moonOrbitGlow 6s ease-in-out infinite}
+.moon-button{position:absolute;z-index:8;width:22px;height:22px;transform:translate(-50%,-50%);border:1px solid rgba(241,229,194,.78);border-radius:50%;padding:0;background:radial-gradient(circle at 32% 27%,#fff 0%,#e8dfc4 22%,#9da8be 58%,#394565 100%);box-shadow:0 0 10px rgba(195,210,239,.65),0 0 22px rgba(126,160,211,.24);display:grid;place-items:center;color:#172039;cursor:pointer;pointer-events:auto;transition:transform .22s,box-shadow .22s,border-color .22s}
+.moon-button:hover,.moon-button:focus-visible{transform:translate(-50%,-50%) scale(1.28);border-color:#fff;box-shadow:0 0 18px rgba(240,219,166,.9),0 0 32px rgba(126,160,211,.4);outline:none;z-index:12}
+.moon-mark{font-size:9px;font-weight:900;line-height:1}
+.moon-label{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);padding:3px 6px;border:1px solid rgba(190,205,235,.22);border-radius:3px;background:rgba(7,12,29,.94);color:#edf1ff;font-size:7px;line-height:1.2;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,transform .18s}
+.moon-button:hover .moon-label,.moon-button:focus-visible .moon-label{opacity:1;visibility:visible;transform:translateX(-50%) translateY(1px)}
+.key-moon{background:#d6d9e6;box-shadow:0 0 8px #d6d9e6}
+@keyframes moonOrbitGlow{50%{opacity:.62;transform:translate(-50%,-50%) rotate(2deg)}}
+.planet-system .planet-tooltip{z-index:13}
+@media(max-width:1150px){.planet-system{width:126px;height:118px}.moon-orbit{width:calc(var(--moon-orbit-w,88px)*.88);height:calc(var(--moon-orbit-h,66px)*.88)}.moon-button{width:20px;height:20px}}
+@media(max-width:760px){
+  .planet-system{width:112px;height:104px}
+  .moon-orbit{width:calc(var(--moon-orbit-w,88px)*.72);height:calc(var(--moon-orbit-h,66px)*.72)}
+  .moon-button{width:17px;height:17px;border-width:1px}
+  .moon-mark{font-size:7px}
+  .moon-label{display:none}
+  .bottom-note{left:50%;max-width:90vw}
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070b1b" />
+  <meta name="description" content="ხანძთელის გალაქტიკა — გიორგი მერჩულეს თხზულების ინტერაქტიული ლიტერატურული რუკა." />
+  <title>ხანძთელის გალაქტიკა</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="revision.css" />
+</head>
+<body>
+  <div class="cosmos-bg" aria-hidden="true">
+    <div class="nebula nebula-one"></div>
+    <div class="nebula nebula-two"></div>
+    <div class="starfield" id="starfield"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="გალაქტიკის მთავარ ეკრანზე დაბრუნება">
+      <span class="brand-mark">გ</span>
+      <span class="brand-copy"><strong>ხანძთელის გალაქტიკა</strong><small>ინტერაქტიული ლიტერატურული რუკა</small></span>
+    </a>
+    <div class="top-meta"><span class="meta-dot"></span> გიორგი მერჩულე <i></i> X საუკუნე</div>
+    <button class="sound-button" id="helpButton" type="button"><span class="help-icon">?</span> გზამკვლევი</button>
+  </header>
+
+  <main id="app" class="app-stage">
+    <section id="galaxyScreen" class="screen galaxy-screen is-active" aria-label="გალაქტიკის რუკა">
+      <div class="intro-copy">
+        <div class="eyebrow"><span></span> ინტერაქტიული ლიტერატურული რუკა</div>
+        <h1>ხანძთელის<br /><em>გალაქტიკა</em></h1>
+        <p>გრიგოლი — მზე; შვიდი მთავარი პერსონაჟი პლანეტებია, ხოლო სიუჟეტისთვის მნიშვნელოვანი პირები შესაბამის პლანეტებთან თანამგზავრებად ჩნდებიან.<br />მერკური → ვენერა → დედამიწა → მარსი → იუპიტერი → სატურნი → ურანი.</p>
+        <div class="intro-actions">
+          <button class="primary-button" id="startButton" type="button">მოგზაურობის დაწყება <span>↗</span></button>
+          <span class="hint-text">დააჭირე მზეს ან პლანეტას</span>
+        </div>
+      </div>
+
+      <div class="solar-system" id="solarSystem" aria-label="გრიგოლის გარშემო განლაგებული შვიდი პლანეტა მზის სისტემის რეალური რიგით">
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="orbit orbit-3"></div>
+        <div class="orbit orbit-4"></div>
+        <div class="orbit orbit-5"></div>
+        <div class="orbit orbit-6"></div>
+        <div class="orbit orbit-7"></div>
+        <div class="orbit-glow"></div>
+        <button class="sun-button" id="sunButton" type="button" aria-label="გრიგოლ ხანძთელი — მზის გახსნა">
+          <span class="sun-halo"></span>
+          <span class="sun-core"><span>გ</span></span>
+          <span class="sun-caption"><b>გრიგოლ ხანძთელი</b><small>მზის გული · 759–861</small></span>
+        </button>
+        <div id="planetLayer" class="planet-layer"></div>
+      </div>
+
+      <div class="legend-card" id="legendCard">
+        <div class="legend-top" id="legendHandle" title="გადაადგილებისთვის გადაათრიე" tabindex="0" aria-label="გალაქტიკის წესების ბარათი. გადაათრიე გადასაადგილებლად; გამოიყენე ისრიანი ღილაკები ზუსტი გადაადგილებისთვის.">
+          <span class="legend-drag-grip" aria-hidden="true">⠿</span><span class="legend-icon">✦</span><span>გალაქტიკის წესები</span><b>07</b>
+        </div>
+        <p>მზე — გრიგოლი. ზუსტად 7 პლანეტა აღნიშნავს 7 მთავარ პერსონაჟს და დაცულია მზიდან დაშორების რიგი. მხოლოდ ტექსტით დადასტურებული კავშირების მქონე მნიშვნელოვანი პირები შესაბამის პლანეტებთან თანამგზავრებადაა მოთავსებული; თითოეულ პროფილში მოცემულია სასწავლო წიგნის გვერდისა და მონაკვეთის ბმული.</p>
+        <div class="legend-key"><span><i class="key-dot key-sun"></i> მთავარი გმირი</span><span><i class="key-dot key-planet"></i> 7 პერსონაჟი-პლანეტა</span><span><i class="key-dot key-moon"></i> მნიშვნელოვანი თანამგზავრები</span></div>
+      </div>
+
+      <div class="bottom-note"><span class="scroll-cue">↓</span> პერსონაჟის არჩევისას მისი ამბავი იმავე ფანჯარაში გაიხსნება</div>
+    </section>
+
+    <section id="profileScreen" class="screen profile-screen" aria-label="პერსონაჟის ინფორმაცია" aria-hidden="true">
+      <div class="profile-topline">
+        <button class="back-button" id="backButton" type="button"><span>←</span> გალაქტიკაში დაბრუნება</button>
+        <div class="profile-progress"><span id="profileCounter">მზე</span><i></i><span id="profileSequence">თხზულების თანმიმდევრობა</span></div>
+      </div>
+      <div class="profile-layout">
+        <aside class="profile-art" id="profileArt">
+          <div class="art-orbit art-orbit-a"></div><div class="art-orbit art-orbit-b"></div>
+          <div class="art-stars"></div>
+          <div class="portrait-frame" id="portraitFrame">
+            <div class="portrait-glow"></div>
+            <img id="profileImage" alt="გრიგოლ ხანძთელის ისტორიული მინიატურა" />
+            <div class="portrait-fallback" id="portraitFallback"><span>გ</span><small>გრიგოლ ხანძთელი</small></div>
+          </div>
+          <div class="art-caption"><span id="artIndex">მზე · 00</span><b id="artName">სულიერი წინამძღოლი</b></div>
+          <div class="art-stamp">TAO–KLARJETI <i>✦</i> GEORGIA</div>
+        </aside>
+
+        <article class="profile-content" id="profileContent">
+          <div class="profile-kicker"><span id="profileType">მთავარი პერსონაჟი</span><span class="kicker-line"></span><span id="profileEra">VIII–IX საუკუნეები</span></div>
+          <h2 id="profileTitle">გრიგოლ ხანძთელი</h2>
+          <p class="profile-subtitle" id="profileSubtitle">ტაო-კლარჯეთის სამონასტრო ცხოვრების წინამძღოლი</p>
+          <p class="profile-description" id="profileDescription"></p>
+
+          <div class="fact-grid">
+            <div class="fact-card chapter-fact-card">
+              <span class="fact-label">სასწავლო წიგნის მონაკვეთები</span>
+              <b id="profilePlace"></b>
+              <div id="profileChapterLinks" class="chapter-links" aria-label="წიგნის გვერდებისა და მონაკვეთების ბმულები"></div>
+            </div>
+            <div class="fact-card"><span class="fact-label">გრიგოლთან კავშირი</span><b id="profileConnection"></b></div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-heading"><span>✦</span> მნიშვნელოვანი ამბავი</div>
+            <p id="profileStory"></p>
+          </div>
+          <div class="detail-block relationship-block">
+            <div class="detail-heading"><span>⌁</span> კავშირები თხზულებაში</div>
+            <p id="profileRelations"></p>
+          </div>
+          <div class="profile-nav">
+            <button id="prevButton" class="nav-arrow" type="button"><span>←</span><small>წინა</small></button>
+            <div class="nav-dots" id="navDots" aria-label="პერსონაჟის პოზიცია"></div>
+            <button id="nextButton" class="nav-arrow next" type="button"><small>შემდეგი</small><span>→</span></button>
+          </div>
+        </article>
+      </div>
+      <div class="profile-bottom-glow"></div>
+    </section>
+  </main>
+
+  <footer class="source-footer">
+    <span>სასწავლო პროექტი</span><i></i>
+    <a href="https://online.fliphtml5.com/njlgv/lglt/" target="_blank" rel="noopener noreferrer">სასწავლო წიგნი — FlipHTML5</a><i></i>
+    <a href="https://online.fliphtml5.com/njlgv/lglt/#p=115" target="_blank" rel="noopener noreferrer">FlipHTML5 გვ. 115 — წიგნის დაბეჭდილი გვ. 113: ზენონის თავგადასავალი</a><i></i>
+    <a href="https://online.fliphtml5.com/njlgv/lglt/#p=116" target="_blank" rel="noopener noreferrer">FlipHTML5 გვ. 116 — წიგნის დაბეჭდილი გვ. 114: ტექსტის გასააზრებელი კითხვები</a><i></i>
+    <a href="https://georgianencyclopedia.ge/ka/form/2387" target="_blank" rel="noopener noreferrer">ქართული ენციკლოპედია</a>
+  </footer>
+
+  <div class="modal-backdrop" id="guideModal" aria-hidden="true">
+    <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <button class="modal-close" id="closeGuide" type="button" aria-label="დახურვა">×</button>
+      <div class="eyebrow"><span></span> როგორ წავიკითხოთ რუკა</div>
+      <h2 id="guideTitle">მოგზაურობა<br /><em>გალაქტიკაში</em></h2>
+      <div class="guide-steps">
+        <div><b>01</b><p><strong>მზე</strong> — გრიგოლ ხანძთელია. დააჭირე მზეს მისი ბიოგრაფიის გასახსნელად.</p></div>
+        <div><b>02</b><p><strong>შვიდი პლანეტა</strong> — მერკურიდან ურანამდე მზის სისტემის რიგი დაცულია. თითოეული პლანეტა ერთ მთავარ პერსონაჟს აღნიშნავს.</p></div>
+        <div><b>03</b><p><strong>თანამგზავრები</strong> — მხოლოდ სიუჟეტისთვის მნიშვნელოვანი პირები განლაგებულია შესაბამის პლანეტებთან. დააჭირე პატარა თანამგზავრს, რომ მისი როლი და პირველი გამოჩენის გვერდის ბმული ნახო.</p></div>
+        <div><b>04</b><p><strong>ერთი ფანჯარა</strong> — ინფორმაცია იმავე ეკრანზე იხსნება; უკან დაბრუნება ან წინა/შემდეგ პერსონაჟზე გადასვლა შეგიძლია.</p></div>
+      </div>
+      <button class="primary-button modal-start" id="closeGuideStart" type="button">გასაგებია <span>↗</span></button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
